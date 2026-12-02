@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ele É a Lenda</title>
+<meta name="description" content="Jogo de stealth e terror baseado em Eu Sou a Lenda, de Richard Matheson. Você joga como Ruth, uma infectada; o monstro é Robert Neville.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta property="og:title" content="Ele É a Lenda">
+<meta property="og:description" content="Stealth e terror baseado em Eu Sou a Lenda. Você é Ruth, uma infectada; o monstro é Robert Neville.">
+<meta property="og:image" content="https://cjcaio.github.io/ele-e-a-lenda-trabalho-topicosII/img/g1.jpg">
+<meta property="og:url" content="https://cjcaio.github.io/ele-e-a-lenda-trabalho-topicosII/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sombrio e literário, como a contracapa de um romance de terror dos anos 70.
+   IDEA: a página é a casa da Lenda vista de fora, à noite: a janela acesa é o próprio jogo.
+   PICTURE: o jogo jogável, numa moldura de janela pregada, logo abaixo do título.
+   COLOUR AND TYPE: noite azul-negra, osso, vermelho dos olhos infectados, ouro só para o sol; Special Elite (máquina de escrever) + Source Serif 4.
+   LAYOUT: faixas de largura total; jogo primeiro, depois história, controles, mecânicas, galeria, livro→jogo, ficha e GDD. */
+:root{color-scheme:dark;--bg:#0b0e17;--bg2:#121624;--bg3:#1a1f31;--ink:#e8e0d0;--mute:#a39b8c;--red:#c8404a;--red2:#8e2a31;--sun:#e8b84a;--moon:#b8c4d8;--line:#2a3047}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,.tw{font-family:"Special Elite","Courier New",monospace;font-weight:400;letter-spacing:0}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;margin:0 0 18px;text-wrap:balance}
+h3{font-size:21px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--ink)}
+img{display:block;max-width:100%;height:auto;image-rendering:pixelated}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--ink)}
+.mute{color:var(--mute)}
+.kick{font-family:"Special Elite","Courier New",monospace;color:var(--red);font-size:15px;margin:0 0 8px}
+/* navegação */
+nav{position:relative;z-index:5;background:rgba(11,14,23,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+nav .brand{font-family:"Special Elite",monospace;font-size:19px;text-decoration:none;white-space:nowrap}
+nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav .links a{flex:none;text-decoration:none;color:var(--mute);font-size:15px;padding:10px 10px;border-radius:6px}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink);background:var(--bg3)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+/* herói */
+.hero{background:radial-gradient(120% 90% at 50% 0%,#1b2340 0%,var(--bg) 62%);padding-top:clamp(28px,4vw,48px)}
+.hero .title{text-align:center;margin-bottom:22px}
+.hero .logo{width:min(640px,88vw);margin:0 auto 10px}
+.hero .tag{font-family:"Special Elite",monospace;font-size:clamp(18px,2.2vw,24px);color:var(--moon);margin:0 auto 6px;max-width:none}
+.hero .sub{color:var(--mute);margin:0 auto;max-width:60ch}
+.frame{position:relative;max-width:1100px;margin:0 auto;padding:14px;background:#2a1e14;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 2px #46331f}
+.frame::before,.frame::after{content:"";position:absolute;left:-10px;right:-10px;height:14px;background:repeating-linear-gradient(90deg,#5a4228 0 46px,#3e2c19 46px 50px);border-radius:3px;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.frame::before{top:-6px;transform:rotate(-0.6deg)}.frame::after{bottom:-6px;transform:rotate(0.5deg)}
+.screen{position:relative;aspect-ratio:16/9;background:#000;border-radius:2px;overflow:hidden;box-shadow:0 0 60px rgba(232,184,74,.12)}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.btn{font:16px "Special Elite",monospace;min-height:44px;padding:10px 20px;border-radius:6px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.red{background:var(--red2);border-color:var(--red)}
+.btn:hover{filter:brightness(1.15)}.btn:focus-visible,a:focus-visible,iframe:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.note{font-size:14px;color:var(--mute);text-align:center;margin:12px auto 0;max-width:none}
+/* história */
+.story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.story figure{margin:0}
+.story figcaption,.cap{font-size:14px;color:var(--mute);margin-top:8px}
+.thesis{border-left:0;background:var(--bg3);padding:18px 20px;border-radius:8px;margin-top:18px}
+.thesis p{font-style:italic;font-size:20px;margin:0}
+/* controles */
+.alt{background:var(--bg2)}
+.ctrls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.panel{background:var(--bg3);border-radius:10px;padding:22px}
+.panel h3{color:var(--sun);font-size:17px;margin-bottom:14px}
+.krow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.krow:first-of-type{border-top:0}
+kbd{font:14px "Special Elite",monospace;background:var(--bg);border:1px solid #3a4160;border-bottom-width:3px;border-radius:6px;padding:5px 8px;text-align:center;white-space:nowrap;color:var(--ink)}
+kbd.a{border-color:#5aa07a;color:#9ad0b0}kbd.x{border-color:#4f7f99;color:#8fc0da}kbd.y{border-color:#a8843a;color:var(--sun)}
+.moves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.move{background:var(--bg3);border-radius:8px;padding:14px 16px}
+.move b{font-family:"Special Elite",monospace;font-weight:400;color:var(--red);display:block;font-size:17px}
+.move span{font-size:15px;color:var(--mute)}
+/* mecânicas */
+.mechs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.mech{background:var(--bg2);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.mech img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.mech.wide img{aspect-ratio:auto}
+.mech div{padding:16px 18px 18px}
+.mech .n{font-family:"Special Elite",monospace;color:var(--red);font-size:14px}
+.mech p{font-size:15.5px;color:var(--mute);margin:0}
+/* galeria */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-color:var(--line) transparent}
+.gal figure{flex:0 0 min(860px,86%);scroll-snap-align:center;margin:0}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.galnav{display:flex;gap:10px;justify-content:flex-end;margin-bottom:14px}
+/* tabela */
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Special Elite",monospace;font-weight:400;color:var(--sun);font-size:17px}
+td:first-child{color:var(--mute)}
+.ficha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ficha div{background:var(--bg3);border-radius:8px;padding:16px 18px}
+.ficha dt{font-family:"Special Elite",monospace;color:var(--red);font-size:15px}
+.ficha dd{margin:4px 0 0;font-size:16px}
+.gdd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.btn.big{flex-direction:column;align-items:flex-start;gap:0;padding:12px 22px;min-width:220px}
+.btn.big small{font:13px "Source Serif 4",Georgia,serif;color:var(--mute)}
+.btn.red.big small{color:#f0c8c8}
+.screen.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.note a{color:var(--moon)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:8px}
+.steps .num{font:40px "Special Elite",monospace;color:var(--red);line-height:1;display:block;margin-bottom:6px}
+.steps p{font-size:16px;color:var(--mute);margin:0}
+code{font:14px "Courier New",monospace;background:var(--bg);padding:2px 6px;border-radius:4px;color:var(--ink)}
+.warn{background:#2a1a12;border:1px solid #5a3a22;border-radius:10px;padding:16px 20px;margin-top:22px}
+.warn p{margin:0;font-size:16px;max-width:none}
+.reqs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0 0}
+.reqs dt{font-family:"Special Elite",monospace;color:var(--red);font-size:15px}
+.reqs dd{margin:4px 0 0;font-size:15.5px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.reqs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{padding:36px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media(max-width:900px){.mechs{grid-template-columns:repeat(2,minmax(0,1fr))}.moves{grid-template-columns:repeat(2,minmax(0,1fr))}.ficha{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.story,.ctrls,.gdd{grid-template-columns:minmax(0,1fr)}.krow{grid-template-columns:118px minmax(0,1fr)}kbd{white-space:normal;font-size:13px}.mobonly{display:block}}
+.mobonly{display:none}
+@media(max-width:600px){.mechs,.moves,.ficha{grid-template-columns:minmax(0,1fr)}nav .brand{display:none}nav .links{margin-left:0}
+  table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--sun);font-family:"Special Elite",monospace}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#topo">Ele É a Lenda</a>
+  <div class="links">
+    <a href="#baixar">Baixar</a><a href="#historia">História</a><a href="#como-jogar">Como jogar</a><a href="#mecanicas">Mecânicas</a><a href="#galeria">Galeria</a><a href="#livro">Do livro ao jogo</a><a href="#navegador">Jogar no navegador</a><a href="#ficha">Ficha</a><a href="#gdd">GDD</a><a data-gh="repo" href="https://github.com/cjcaio/ele-e-a-lenda-trabalho-topicosII">GitHub</a>
+  </div>
+</div></nav>
+
+<header class="band hero" id="topo">
+  <div class="title">
+    <img class="logo" src="img/logo.png" alt="Ele É a Lenda" width="750" height="150">
+    <p class="tag">Você não é a lenda. Ele é.</p>
+    <p class="sub">Stealth e terror baseado em <i>Eu Sou a Lenda</i>, de Richard Matheson. Você joga como Ruth, uma infectada, e o monstro que caminha de dia é Robert Neville.</p>
+  </div>
+  <div class="frame">
+    <div class="screen shot">
+      <img src="img/g1.jpg" alt="Prólogo: Cortman grita diante da casa da Lenda, cercada pelos mortos" width="1280" height="720">
+    </div>
+  </div>
+  <div class="actions" id="baixar-topo">
+    <a class="btn red big" data-gh="win" href="https://github.com/cjcaio/ele-e-a-lenda-trabalho-topicosII/releases/latest">Baixar para Windows<small>.zip · 139 MB</small></a>
+    <a class="btn big" data-gh="linux" href="https://github.com/cjcaio/ele-e-a-lenda-trabalho-topicosII/releases/latest">Baixar para Linux<small>.tar.gz · 116 MB</small></a>
+    <a class="btn big" data-gh="repo" href="https://github.com/cjcaio/ele-e-a-lenda-trabalho-topicosII">Ver no GitHub<small>código-fonte e versões</small></a>
+  </div>
+  <p class="note">Versão 1.0 · Windows 10/11 e Linux, 64 bits · <a href="#baixar">como instalar</a> · <a href="#navegador">jogar no navegador, sem instalar</a></p>
+  <p class="note mobonly">Feito para PC, com teclado ou controle. No celular dá para ver as telas, mas não jogar.</p>
+</header>
+
+<section class="band alt" id="baixar">
+  <div class="wrap">
+    <p class="kick">Download</p>
+    <h2>Baixe, extraia e jogue</h2>
+    <div class="steps">
+      <div class="panel"><span class="num">1</span><h3 class="tw">Baixe</h3><p>Escolha a versão do seu sistema. Os arquivos ficam na página de versões (Releases) do repositório no GitHub.</p></div>
+      <div class="panel"><span class="num">2</span><h3 class="tw">Extraia</h3><p>No Windows: botão direito no .zip e “Extrair tudo”. No Linux: <code>tar -xzf Ele-e-a-Lenda-Linux.tar.gz</code>.</p></div>
+      <div class="panel"><span class="num">3</span><h3 class="tw">Jogue</h3><p>Abra <code>Ele-e-a-Lenda.exe</code> (Windows) ou rode <code>./jogar.sh</code> (Linux). O progresso é salvo sozinho.</p></div>
+    </div>
+    <div class="warn">
+      <p><b>Aviso do Windows.</b> Se aparecer “O Windows protegeu o computador”, clique em “Mais informações” e depois em “Executar assim mesmo”. O aviso existe porque o executável não tem assinatura digital paga; o código-fonte completo está no <a data-gh="repo" href="https://github.com/cjcaio/ele-e-a-lenda-trabalho-topicosII">GitHub</a>.</p>
+    </div>
+    <dl class="reqs">
+      <div><dt>Sistema</dt><dd>Windows 10 ou 11 (64 bits) · Linux 64 bits</dd></div>
+      <div><dt>Espaço</dt><dd>cerca de 320 MB depois de extraído</dd></div>
+      <div><dt>Controles</dt><dd>teclado e mouse ou controle Xbox/PlayStation</dd></div>
+      <div><dt>Todas as versões</dt><dd><a data-gh="releases" href="https://github.com/cjcaio/ele-e-a-lenda-trabalho-topicosII/releases">página de Releases</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="historia">
+  <div class="wrap story">
+    <div>
+      <p class="kick">A história</p>
+      <h2>A mesma noite, contada por quem ele caçava</h2>
+      <p class="lead">Califórnia, fim dos anos 1970. Uma praga mudou a humanidade: os mortos voltam sem mente, e os vivos infectados, que ainda pensam e amam, caem num sono sem defesa quando o sol nasce.</p>
+      <p>De dia, um único homem imune percorre as casas cravando estacas em quem dorme. Na última noite antes do jogo, ele mata Tomás, o marido de Ruth. Meses depois, com as pílulas da colônia que a mantêm acordada à luz do dia, Ruth vira vigia: segue a rotina do caçador e carrega os vizinhos adormecidos até os túneis, antes da estaca.</p>
+      <p>Até que a colônia decide inverter o jogo, e Ruth precisa se deixar pegar.</p>
+      <div class="thesis"><p>Quem é o monstro depende de quem conta a história.</p></div>
+    </div>
+    <figure>
+      <img src="img/g2.jpg" alt="Ilustração em pixel art da casa da Lenda à noite, cercada" width="1280" height="720" loading="lazy">
+      <figcaption>Interlúdio de abertura: a casa de janelas pregadas, cercada todas as noites.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt" id="como-jogar">
+  <div class="wrap">
+    <p class="kick">Como jogar</p>
+    <h2>Fuja da luz. Ouça os passos. Carregue os seus.</h2>
+    <p class="lead">Cada fase é um dia comprimido em minutos. O sol queima, as sombras andam com as horas e a Lenda vasculha as casas com uma lanterna. Sobreviva até ele ir embora e salve quem puder.</p>
+    <div class="ctrls">
+      <div class="panel">
+        <h3 class="tw">Teclado e mouse</h3>
+        <div class="krow"><kbd>W A S D / setas</kbd><span>Mover (andar é silencioso)</span></div>
+        <div class="krow"><kbd>Shift</kbd><span>Correr: rápido, mas barulhento</span></div>
+        <div class="krow"><kbd>E / Espaço</kbd><span>Interagir: esconder-se, carregar, cortina, alçapão</span></div>
+        <div class="krow"><kbd>Q / clique</kbd><span>Arremessar garrafa (mira no mouse)</span></div>
+        <div class="krow"><kbd>R</kbd><span>Tomar pílula</span></div>
+        <div class="krow"><kbd>Esc · M · F</kbd><span>Pausa · som · tela cheia</span></div>
+      </div>
+      <div class="panel">
+        <h3 class="tw">Controle (Xbox / PlayStation)</h3>
+        <div class="krow"><kbd>Analógico esq.</kbd><span>Mover</span></div>
+        <div class="krow"><kbd>RT / RB</kbd><span>Correr</span></div>
+        <div class="krow"><kbd class="a">A</kbd><span>Interagir</span></div>
+        <div class="krow"><kbd class="x">X</kbd><span>Arremessar (mira no analógico direito)</span></div>
+        <div class="krow"><kbd class="y">Y</kbd><span>Tomar pílula</span></div>
+        <div class="krow"><kbd>Start</kbd><span>Pausa</span></div>
+      </div>
+    </div>
+    <div class="moves" id="moves"></div>
+  </div>
+</section>
+
+<section class="band" id="navegador">
+  <div class="wrap">
+    <p class="kick">Sem instalar</p>
+    <h2>A mesma versão, direto no navegador</h2>
+    <p>Para testar antes de baixar, ou em um Mac. Clique na janela para ativar o teclado e o som.</p>
+  </div>
+  <div class="frame" style="margin-top:22px">
+    <div class="screen" id="screen">
+      <iframe id="game" src="jogar.html" title="Ele É a Lenda — versão navegador" allow="fullscreen; gamepad; autoplay" loading="lazy"></iframe>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn" id="fs" type="button">Tela cheia</button>
+    <a class="btn" href="jogar.html" target="_blank" rel="noopener">Abrir em outra aba</a>
+  </div>
+  <p class="note" id="fsnote">Dentro do jogo, F também liga a tela cheia.</p>
+</section>
+
+<section class="band alt" id="mecanicas">
+  <div class="wrap">
+    <p class="kick">Mecânicas</p>
+    <h2>Doze regras, todas tiradas do livro</h2>
+    <div class="mechs" id="mechs"></div>
+  </div>
+</section>
+
+<section class="band" id="galeria">
+  <div class="wrap">
+    <p class="kick">Galeria</p>
+    <h2>Do anoitecer ao meio-dia</h2>
+    <div class="galnav"><button class="btn" id="prev" type="button" aria-label="Imagem anterior">← Anterior</button><button class="btn" id="next" type="button" aria-label="Próxima imagem">Próxima →</button></div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Galeria de imagens do jogo"></div>
+  </div>
+</section>
+
+<section class="band alt" id="livro">
+  <div class="wrap">
+    <p class="kick">Storytelling</p>
+    <h2>Do livro ao jogo: inverter o ponto de vista</h2>
+    <p class="lead">O livro é narrado colado em Robert Neville; só no fim ele entende que, para os infectados, o monstro é ele. O jogo começa desse ponto: desde o primeiro minuto, você é a presa.</p>
+    <table class="stack">
+      <thead><tr><th>No livro</th><th>No jogo</th></tr></thead>
+      <tbody id="map"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band" id="ficha">
+  <div class="wrap">
+    <p class="kick">Ficha técnica</p>
+    <h2>Ele É a Lenda</h2>
+    <dl class="ficha" id="fichalist"></dl>
+  </div>
+</section>
+
+<section class="band alt" id="gdd">
+  <div class="wrap gdd">
+    <div>
+      <p class="kick">Game Design Document</p>
+      <h2>O GDD completo</h2>
+      <p>Capa, ficha, plot, estrutura dos capítulos, controles, movimentação, uma mecânica por slide e o storytelling de como o livro virou jogo.</p>
+      <div class="actions" style="justify-content:flex-start">
+        <a class="btn red" href="gdd/GDD_Ele_e_a_Lenda.pptx">Baixar o GDD (.pptx)</a>
+        <a class="btn" data-gh="repo" href="https://github.com/cjcaio/ele-e-a-lenda-trabalho-topicosII">Repositório no GitHub</a>
+      </div>
+      <p class="note" style="text-align:left">Também abre no Google Apresentações: envie o arquivo para o Google Drive e escolha “Abrir com”.</p>
+    </div>
+    <figure style="margin:0">
+      <img src="img/mapa_dia3.jpg" alt="Mapa completo do Dia 3, com quatro casas e becos" width="960" height="640" loading="lazy">
+      <figcaption class="cap">Mapa completo do Dia 3: quatro casas, becos, pérgolas e dois alçapões.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <span>Game design: <b>Caio Jorge da Cunha Queiroz</b> · Game Design, 8º período · EST/UEA · <a data-gh="repo" href="https://github.com/cjcaio/ele-e-a-lenda-trabalho-topicosII">repositório no GitHub</a></span>
+  <span>Baseado em <i>Eu Sou a Lenda</i> (1954), de Richard Matheson. Arte, fonte e som feitos em código para este projeto; protótipo com auxílio de IA (Claude).</span>
+</div></footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const moves = [
+  ['Andar furtivo','Padrão e silencioso; mais rápido que a Lenda andando.'],
+  ['Correr','Rápido, mas cada passo solta um anel de ruído.'],
+  ['Carregar','Leva um adormecido; lento e com passos pesados.'],
+  ['Esconder-se','Guarda-roupa, debaixo da cama ou banheira.'],
+  ['Arremessar','Garrafa até 7 tiles, até de dentro do esconderijo.'],
+  ['Tomar pílula','Recupera a lucidez e afasta o sono do dia.'],
+  ['Cambalear','Com pouca lucidez: lenta, desvia e geme.'],
+  ['Recuar do alho','Perto do alho, a náusea corta a velocidade.'],
+];
+document.getElementById('moves').innerHTML = moves.map(([t,d]) => `<div class="move"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
+
+const mechs = [
+  ['m01','O dia é um relógio','Cada fase vai do amanhecer ao pôr do sol. Vence quem aguenta até a Lenda ir embora.'],
+  ['m02','O sol queima, as sombras andam','Às 8h as sombras apontam para o oeste; ao meio-dia somem; às 15h viram para o leste.'],
+  ['m03','Cortinas','Fechar a cortina faz sombra, mas o farfalhar pode ser ouvido.'],
+  ['m04','A lanterna da Lenda','Um cone recortado pelas paredes. Dentro dele, o olho de suspeita enche.'],
+  ['m05','Ruído','Correr, ranger um armário e gemer viram anéis de som que atravessam paredes.'],
+  ['m06','Esconderijos','Escondida, a lanterna não te vê, mas ele pode abrir a porta.'],
+  ['m07','Adormecidos e alçapão','Carregue os vizinhos até um alçapão antes da estaca. Cada um tem nome.'],
+  ['m08','Lucidez e pílulas','O sono puxa sem parar. Sem pílulas, Ruth adormece onde estiver.'],
+  ['m09','Garrafas','O único jeito de agir contra ele: barulho que o leva para longe.'],
+  ['m10','Alho','Casas já vasculhadas ganham alho na porta. O mapa encolhe com o dia.'],
+  ['m11','A rotina da Lenda','Rotina, alerta, perseguição e busca. Ele fala sozinho atrás das paredes.'],
+  ['m12','A isca','No Dia 4, o objetivo se inverte: seja vista e mantenha-o longe da igreja.'],
+];
+document.getElementById('mechs').innerHTML = mechs.map(([f,t,d],i) => `<article class="mech${f==='m02'?' wide':''}"><img src="img/${esc(f)}.jpg" alt="${esc(t)}" loading="lazy"><div><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div></article>`).join('');
+
+const gal = [
+  ['g1','Prólogo: Cortman grita diante da casa da Lenda.'],
+  ['g3','A lanterna dele varre a sala. O olho já está em alerta.'],
+  ['g8','Dia 3, 8h: as sombras dos becos apontam para o oeste.'],
+  ['g7','Os mortos cercam a casa toda noite. Eles não atacam Ruth.'],
+  ['g5','A carta de Ruth, no interlúdio da captura.'],
+  ['g6','Relatório do fim do dia: quem você salvou e quem perdeu.'],
+  ['g4','Epílogo: a colônia inteira diante da cela.'],
+];
+const G = document.getElementById('gal');
+G.innerHTML = gal.map(([f,c]) => `<figure><img src="img/${esc(f)}.jpg" alt="${esc(c)}" loading="lazy" width="1280" height="720"><figcaption class="cap">${esc(c)}</figcaption></figure>`).join('');
+const step = d => { const f = G.querySelector('figure'); if (!f) return; G.scrollBy({ left: d * (f.getBoundingClientRect().width + 16), behavior: 'smooth' }); };
+document.getElementById('prev').addEventListener('click', () => step(-1));
+document.getElementById('next').addEventListener('click', () => step(1));
+G.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } });
+
+const map = [
+  ['Narrado por Neville, o último homem','Jogado por Ruth, uma infectada que ele caça'],
+  ['De dia, ele crava estacas nos que dormem','A IA da Lenda vasculha casas e crava estacas em quem encontra'],
+  ['À noite, Cortman e os mortos cercam a casa dele','Prólogo e interlúdios mostram o cerco do lado de fora'],
+  ['A ciência do bacilo: sol, alho e estaca','Regras do sistema: o sol queima, o alho bloqueia, a estaca é a derrota'],
+  ['A nova sociedade e suas pílulas','A barra de lucidez e as pílulas'],
+  ['Ruth, a espiã, e a carta de aviso','O Dia 4 (a isca) e o interlúdio da carta'],
+  ['"Eu sou a lenda": ele entende que é o monstro','"Ele é a lenda": você vê o monstro pelos olhos de quem tinha medo dele'],
+];
+document.getElementById('map').innerHTML = map.map(([a,b]) => `<tr><td data-l="No livro">${esc(a)}</td><td data-l="No jogo">${esc(b)}</td></tr>`).join('');
+
+const ficha = [
+  ['Gênero','Stealth e terror de sobrevivência, 2D visto de cima, narrativo'],
+  ['Plataforma','PC: executável para Windows 10/11 e Linux (64 bits); também roda no navegador'],
+  ['Controles','Teclado e mouse ou controle Xbox/PlayStation'],
+  ['Faixa etária','14 anos: violência sugerida, medo, morte e luto'],
+  ['Público-alvo','16 a 35 anos, fãs de stealth, terror psicológico e ficção científica'],
+  ['Duração','6 capítulos, cerca de 30 minutos'],
+  ['Motor','Próprio, em JavaScript (Canvas 2D + WebAudio), empacotado com Electron'],
+  ['Assets','Personagens, cenários, fonte e sons feitos em código; nenhum de terceiros'],
+  ['Game designer','Caio Jorge da Cunha Queiroz'],
+];
+document.getElementById('fichalist').innerHTML = ficha.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+
+
+// Links do GitHub: descobertos sozinhos quando o site está no GitHub Pages (usuario.github.io/repositorio).
+// Fora do GitHub Pages, usa os valores abaixo.
+const CFG = { user: 'cjcaio', repo: 'ele-e-a-lenda-trabalho-topicosII' };
+const host = location.hostname;
+if (host.endsWith('.github.io')) {
+  CFG.user = host.split('.')[0];
+  const seg = location.pathname.split('/').filter(Boolean)[0];
+  CFG.repo = seg && !seg.includes('.') ? seg : host;
+}
+const base = `https://github.com/${CFG.user}/${CFG.repo}`;
+const GH = { repo: base, releases: base + '/releases', win: base + '/releases/latest/download/Ele-e-a-Lenda-Windows.zip', linux: base + '/releases/latest/download/Ele-e-a-Lenda-Linux.tar.gz' };
+document.querySelectorAll('[data-gh]').forEach(a => { if (GH[a.dataset.gh]) a.href = GH[a.dataset.gh]; });
+
+const fsBtn = document.getElementById('fs'), screen = document.getElementById('screen'), note = document.getElementById('fsnote');
+fsBtn.addEventListener('click', async () => {
+  try {
+    const el = screen;
+    if (el.requestFullscreen) await el.requestFullscreen(); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen(); else throw new Error('sem suporte');
+    document.getElementById('game').focus();
+  } catch (e) {
+    note.textContent = 'O navegador bloqueou a tela cheia aqui. Use “Abrir em outra aba” e aperte F dentro dele.';
+  }
+});
+document.getElementById('game').addEventListener('load', () => {});
+}
+</script>
+</body>
+</html>
