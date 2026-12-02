@@ -30,29 +30,13 @@ Os executáveis ficam na página **Releases** deste repositório:
 | `codigo-fonte/desktop/` | Empacotamento do executável (Electron) |
 | `.nojekyll` | Faz o GitHub Pages servir os arquivos como estão |
 
-## Publicar (passo a passo)
+## Como é publicado
 
-### 1. Criar o repositório e subir a landing page
-
-1. Em https://github.com/new, crie um repositório **público** (este é o `ele-e-a-lenda-trabalho-topicosII`).
-2. Clique em **uploading an existing file** e arraste **todo o conteúdo desta pasta** para a raiz do repositório
-   (não arraste os .zip/.tar.gz dos executáveis aqui: eles passam do limite de 100 MB por arquivo).
-   Clique em **Commit changes**.
-3. Em **Settings → Pages**, escolha **Deploy from a branch**, branch **main**, pasta **/ (root)**, e salve.
-   Em 1 ou 2 minutos a landing page estará em `https://cjcaio.github.io/ele-e-a-lenda-trabalho-topicosII/`.
-
-### 2. Publicar os executáveis como Release
-
-1. Na página do repositório, clique em **Releases → Create a new release** (ou **Draft a new release**).
-2. Em **Choose a tag**, digite `v1.0` e confirme criar a tag. Título: `Ele É a Lenda 1.0`.
-3. Arraste para a área de anexos os dois arquivos, **sem renomear**:
-   `Ele-e-a-Lenda-Windows.zip` e `Ele-e-a-Lenda-Linux.tar.gz`.
-4. Clique em **Publish release**.
-
-Os botões de download da landing page apontam para
-`https://github.com/cjcaio/ele-e-a-lenda-trabalho-topicosII/releases/latest/download/<arquivo>`.
-No GitHub Pages, a página descobre o usuário e o repositório sozinha pelo endereço; não é preciso editar nada.
-Se hospedar em outro lugar, a página usa os valores da constante `CFG` no fim do `index.html`.
+- **Landing page:** GitHub Pages servindo a branch `main`, pasta raiz (`index.html`).
+- **Executáveis:** anexados à Release `v1.0` com os nomes `Ele-e-a-Lenda-Windows.zip` e `Ele-e-a-Lenda-Linux.tar.gz`.
+  Os botões da landing page usam `releases/latest/download/<arquivo>`, então uma Release nova com os mesmos nomes
+  atualiza os downloads sem mexer na página. No GitHub Pages a página descobre usuário e repositório pelo endereço;
+  hospedada em outro lugar, usa a constante `CFG` no fim do `index.html`.
 
 ## Testar no computador
 
@@ -70,7 +54,7 @@ npm run build          # gera dist/game.js; copie para a raiz como game.js
 cd desktop
 mkdir -p app && cp ../dist/game.js app/ && cp ../index.html app/index.html
 npm install
-npm run empacotar      # gera out/Ele-e-a-Lenda-win32-x64 e out/Ele-e-a-Lenda-linux-x64
+npm run release        # gera out/Ele-e-a-Lenda-Windows.zip e out/Ele-e-a-Lenda-Linux.tar.gz
 ```
 
 ## Controles
