@@ -1,0 +1,7 @@
+{
+  "name": "ele-e-a-lenda",
+  "version": "1.0.0",
+  "description": "Jogo de stealth e terror baseado em Eu Sou a Lenda (Richard Matheson). Motor próprio em JavaScript.",
+  "scripts": { "build": "sh build.sh" },
+  "devDependencies": { "esbuild": "^0.28.0" }
+}
