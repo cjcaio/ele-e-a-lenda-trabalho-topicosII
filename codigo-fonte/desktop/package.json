@@ -1,0 +1,17 @@
+{
+  "name": "ele-e-a-lenda",
+  "productName": "Ele É a Lenda",
+  "version": "1.0.0",
+  "description": "Ele É a Lenda — jogo de stealth e terror baseado em Eu Sou a Lenda, de Richard Matheson",
+  "author": "Caio Jorge da Cunha Queiroz",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "@electron/packager": "^20.3.1"
+  },
+  "scripts": {
+    "start": "electron .",
+    "release": "sh release.sh"
+  }
+}

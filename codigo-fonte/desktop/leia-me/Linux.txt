@@ -1,0 +1,15 @@
+ELE É A LENDA — versão 1.0 para Linux (64 bits)
+Game design: Caio Jorge da Cunha Queiroz
+Baseado em "Eu Sou a Lenda" (1954), de Richard Matheson
+
+COMO JOGAR
+1. Extraia o arquivo: tar -xzf Ele-e-a-Lenda-Linux.tar.gz
+2. Entre na pasta e rode: ./jogar.sh
+
+CONTROLES
+Teclado e mouse: WASD/setas mover · Shift correr · E/Espaço interagir · Q/clique arremessar
+                 R tomar pílula · Esc pausa · M som · F ou F11 tela cheia
+Controle (Xbox/PlayStation): analógico esquerdo mover · RT/RB correr · A interagir
+                 X arremessar · Y tomar pílula · Start pausa
+
+O progresso é salvo automaticamente. Use "Sair" no menu principal para fechar.

@@ -1,0 +1,18 @@
+ELE É A LENDA — versão 1.0 para Windows 10/11 (64 bits)
+Game design: Caio Jorge da Cunha Queiroz
+Baseado em "Eu Sou a Lenda" (1954), de Richard Matheson
+
+COMO JOGAR
+1. Extraia o arquivo .zip (botão direito > Extrair tudo). Não abra o jogo de dentro do .zip.
+2. Na pasta extraída, dê dois cliques em Ele-e-a-Lenda.exe.
+3. Se aparecer "O Windows protegeu o computador", clique em "Mais informações" e depois em
+   "Executar assim mesmo". O aviso aparece porque o jogo não tem assinatura digital paga;
+   o código-fonte completo está no GitHub.
+
+CONTROLES
+Teclado e mouse: WASD/setas mover · Shift correr · E/Espaço interagir · Q/clique arremessar
+                 R tomar pílula · Esc pausa · M som · F ou F11 tela cheia
+Controle (Xbox/PlayStation): analógico esquerdo mover · RT/RB correr · A interagir
+                 X arremessar · Y tomar pílula · Start pausa
+
+O progresso é salvo automaticamente. Use "Sair" no menu principal para fechar.
